@@ -1,4 +1,7 @@
 "use client";
+import { Stickers } from "@/components/scrapbook/stickers";
+import { celebrate } from "@/components/scrapbook/celebrate";
+import { useQuickCreate } from "@/components/navigation/pocket";
 
 import React, { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -144,6 +147,7 @@ export function JournalView({
         toast.error(res.error);
         return;
       }
+      celebrate("♥",5);
       toast.success(locale === "vi" ? "Đã lưu trang nhật ký!" : "Journal saved!");
       setOpen(false);
       router.refresh();
@@ -177,13 +181,15 @@ export function JournalView({
     return cells;
   }, [selectedMonth]);
 
+  useQuickCreate(() => openModal());
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         badge={locale === "vi" ? "Nhật ký Chung" : "Couple Journal"}
         title={
           locale === "vi"
-            ? "Nhật ký Mỗi Ngày Của Hai Đứa"
+            ? "Nhật ký hai đứa"
             : "Our Shared Daily Journal"
         }
         subtitle={
@@ -527,6 +533,7 @@ export function JournalView({
                 onChange={(e) => setContent(e.target.value)}
                 className="lined-paper"
               />
+              <Stickers add={symbol=>setContent(text=>text+symbol)} />
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 items-center">

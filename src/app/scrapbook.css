@@ -1,0 +1,509 @@
+[data-theme="matcha"] {
+  --primary: #386449;
+  --primary-pink: #90bd98;
+  --secondary: #dceedb;
+  --background: #f8fcf3;
+  --border: #cedfcc;
+}
+[data-theme="blue"] {
+  --primary: #5255a3;
+  --primary-pink: #acaff3;
+  --secondary: #e8eaff;
+  --background: #f8f8ff;
+  --border: #d5d7f1;
+}
+[data-theme="peach"] {
+  --primary: #aa452a;
+  --primary-pink: #ffaf85;
+  --secondary: #ffe4d2;
+  --background: #fff9f0;
+  --border: #f2d7c3;
+}
+[data-theme="teddy"] {
+  --primary: #815337;
+  --primary-pink: #d9ad8c;
+  --secondary: #f6e5cd;
+  --background: #fffbf3;
+  --border: #ead7bd;
+}
+html:not(.dark) {
+  --muted: var(--secondary);
+  --ring: var(--primary);
+}
+.dark {
+  color-scheme: dark;
+}
+body {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--primary-pink) 35%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+}
+[data-paper="grid"] body,
+.welcome {
+  background-image:
+    linear-gradient(90deg, var(--check) 50%, transparent 50%),
+    linear-gradient(var(--check) 50%, transparent 50%);
+  background-size: 34px 34px;
+  --check: color-mix(in srgb, var(--primary-pink) 14%, transparent);
+}
+[data-paper="plain"] body {
+  background-image: none;
+}
+button,
+a,
+input,
+textarea,
+select {
+  touch-action: manipulation;
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+main {
+  --tint: var(--secondary);
+  overflow-wrap: anywhere;
+}
+main > div {
+  animation: turn 0.24s ease-out;
+}
+.scrapbook-card,
+.postcard > .scrapbook-card {
+  box-shadow:
+    0 4px 0 var(--border),
+    0 12px 28px -15px #713f4926;
+}
+.postcard {
+  margin-top: 2rem;
+  animation: turn 0.4s ease-out;
+}
+.postcard > .scrapbook-card {
+  border: 6px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    repeating-linear-gradient(
+        -45deg,
+        var(--primary-pink) 0 11px,
+        var(--card) 11px 22px,
+        #b0d6cf 22px 33px,
+        var(--card) 33px 44px
+      )
+      border-box;
+}
+.postcard .buddies {
+  margin: -1rem auto -0.5rem;
+}
+.postcard h1 {
+  font-size: 2.4rem;
+  line-height: 1.15;
+}
+.postcard input {
+  min-height: 48px;
+  background: var(--background);
+}
+.buddies {
+  filter: drop-shadow(0 3px 0 #79445016);
+}
+.hide-pets .buddies {
+  display: none;
+}
+.love-mail {
+  transform-origin: 50% 90%;
+  animation: stamp 0.65s ease-out;
+}
+.book-heading,
+.couple {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    105deg,
+    var(--card),
+    color-mix(in srgb, var(--tint) 80%, var(--card))
+  );
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 1.5rem;
+  margin-bottom: 0;
+  box-shadow: 0 3px 0 var(--border);
+}
+.book-heading:before,
+.couple:before {
+  content: "";
+  position: absolute;
+  left: 2rem;
+  top: -8px;
+  width: 76px;
+  height: 17px;
+  transform: rotate(-5deg);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--primary-pink) 0 6px,
+    var(--secondary) 6px 12px
+  );
+  opacity: 0.78;
+}
+.book-heading h1 {
+  line-height: 1.16;
+  font-weight: 750;
+}
+.book-heading > div:first-child > div:first-child {
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  background: var(--card);
+}
+main:is(
+  [data-page="budget"],
+  [data-page="tasks"],
+  [data-page="bucket-list"],
+  [data-page="care-tracker"],
+  [data-page="places"]
+) {
+  --tint: color-mix(in srgb, #a5d5a4 35%, var(--card));
+}
+main:is(
+  [data-page="calendar"],
+  [data-page="events"],
+  [data-page="food-lifestyle"],
+  [data-page="gifts"],
+  [data-page="journal"]
+) {
+  --tint: var(--cream);
+}
+main:is(
+  [data-page="statistics"],
+  [data-page="ai-assistant"],
+  [data-page="timeline"],
+  [data-page="memory-capsules"]
+) {
+  --tint: color-mix(in srgb, #b8aff8 35%, var(--card));
+}
+[data-page="journal"] textarea,
+.daily textarea {
+  background: repeating-linear-gradient(
+    transparent 0 29px,
+    var(--border) 29px 30px
+  );
+  line-height: 30px;
+}
+[data-page="notes"] .scrapbook-card:nth-child(odd) {
+  transform: rotate(-0.45deg);
+}
+[data-page="tasks"] [data-state="checked"] {
+  animation: stamp 0.35s ease-out;
+}
+[data-page="albums"] .polaroid-frame {
+  animation: turn 0.35s ease-out;
+}
+[data-page="memory-capsules"] .scrapbook-card,
+[data-page="events"] .scrapbook-card {
+  border-style: dashed;
+  border-width: 2px;
+}
+[data-page="food-lifestyle"] .book-heading,
+[data-page="places"] .book-heading {
+  outline: 1px dashed var(--primary-pink);
+  outline-offset: -7px;
+}
+[data-page="profile"] .scrapbook-card {
+  border: 5px solid var(--card);
+  outline: 1px solid var(--border);
+}
+[data-page="notifications"] .scrapbook-card {
+  border-left: 5px solid var(--primary-pink);
+}
+[role="tablist"] {
+  max-width: 100%;
+  height: auto;
+  flex-wrap: wrap;
+}
+[role="dialog"] {
+  animation: open-sheet 0.2s ease-out;
+}
+@keyframes open-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+[role="dialog"] form,
+main [class*="grid"] > * {
+  min-width: 0;
+}
+[role="dialog"] button,
+.book-heading button {
+  white-space: normal;
+  height: auto;
+  min-height: 44px;
+}
+[aria-pressed="true"] svg,
+.lucide-heart.fill-current {
+  animation: stamp 0.32s ease-out;
+}
+.pocket {
+  border-top: 1px solid var(--border);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -6px 24px #4e21350c;
+  padding: 7px 0 max(8px, env(safe-area-inset-bottom));
+}
+.pocket > * {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 500;
+  font-size: 11px;
+  min-height: 48px;
+}
+.pocket [aria-current] {
+  color: var(--primary);
+}
+.pocket button:first-of-type {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  justify-self: center;
+  margin-top: -16px;
+  box-shadow:
+    0 0 0 5px var(--card),
+    0 6px 14px #75394338;
+}
+.couple {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(20px, 3vw, 44px);
+}
+.couple .buddies {
+  width: 36%;
+  max-width: 340px;
+}
+.couple .count {
+  display: block;
+  font: 700 clamp(42px, 5vw, 76px) / 1 var(--font-baloo);
+  color: var(--primary);
+  animation: turn 0.45s;
+}
+.cover {
+  width: 35%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  transform: rotate(3deg);
+  border: 8px solid var(--card);
+  border-bottom-width: 24px;
+  box-shadow: 0 6px 18px #562d3922;
+}
+.daily {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+}
+.daily > div {
+  padding: 1.25rem;
+  border-radius: 24px;
+}
+@media (max-width: 760px) {
+  .daily {
+    grid-template-columns: 1fr;
+  }
+  .couple {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .couple .buddies,
+  .cover {
+    width: 55%;
+  }
+  .couple .flex {
+    justify-content: center;
+  }
+  .book-heading {
+    padding: 1.15rem;
+  }
+  .book-shell header.sticky {
+    gap: 4px;
+    padding: 8px;
+  }
+  .book-shell header.sticky a[href="/search"] span,
+  .book-shell header.sticky button[aria-label="Open menu"] {
+    display: none;
+  }
+  .book-shell header.sticky a[href="/search"] {
+    min-height: 44px;
+  }
+  .book-shell header.sticky button span.truncate {
+    max-width: 15vw;
+  }
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  [role="tab"],
+  .book-shell header.sticky button {
+    min-height: 44px;
+  }
+}
+@keyframes turn {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes stamp {
+  0% {
+    scale: 0.72;
+    rotate: -8deg;
+  }
+  60% {
+    scale: 1.08;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.still *,
+.still *:before,
+.still *:after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.daily progress {
+  appearance: none;
+  height: 10px;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--secondary);
+}
+.daily progress::-webkit-progress-bar {
+  background: var(--secondary);
+}
+.daily progress::-webkit-progress-value {
+  background: var(--primary);
+  border-radius: 10px;
+}
+.daily progress::-moz-progress-bar {
+  background: var(--primary);
+}
+.petal {
+  position: fixed;
+  top: 58%;
+  z-index: 1000;
+  font-size: 24px;
+  pointer-events: none;
+  opacity: 0;
+}
+.paper-sheet {
+  border-radius: 22px;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 70%, transparent);
+}
+[data-page="events"] .paper-sheet,
+[data-page="calendar"] .paper-sheet {
+  border-left: 5px solid var(--primary-pink);
+}
+[data-page="food-lifestyle"] .paper-sheet,
+[data-page="places"] .paper-sheet {
+  outline: 1px dashed var(--border);
+  outline-offset: -6px;
+}
+[data-page="notes"] .paper-sheet:nth-child(3n + 1) {
+  rotate: -0.5deg;
+}
+[data-page="promises"] .paper-sheet:after,
+[data-page="gifts"] .paper-sheet:after {
+  content: "♥";
+  position: absolute;
+  top: -12px;
+  right: 1.3rem;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 50%;
+  rotate: 12deg;
+}
+[data-page="profile"] .paper-sheet,
+[data-page="important-people"] .paper-sheet {
+  border-top: 7px solid var(--primary-pink);
+}
+[data-page="budget"] .paper-sheet,
+[data-page="bucket-list"] .paper-sheet,
+[data-page="care-tracker"] .paper-sheet {
+  background: linear-gradient(135deg, var(--card) 50%, var(--tint));
+}
+[data-page="preferences"] .paper-sheet {
+  border-bottom: 4px solid var(--primary-pink);
+}
+[data-page="statistics"] .paper-sheet {
+  border-top: 5px solid var(--tint);
+}
+[data-page="memory-capsules"] .paper-sheet {
+  border-style: dashed;
+  border-width: 2px;
+}
+[data-page="notifications"] .paper-sheet {
+  border-left: 6px solid var(--primary-pink);
+}
+[role="dialog"] button.absolute {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  top: 4px;
+  right: 4px;
+}
+@media (max-width: 760px) {
+  .couple {
+    gap: 0.5rem;
+    padding: 16px;
+  }
+  .couple .buddies {
+    width: 45%;
+  }
+  .couple h1 {
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .couple .space-y-3 > * {
+    margin-bottom: 6px;
+  }
+  .book-shell header.sticky button span.truncate {
+    max-width: 12vw;
+  }
+  .book-shell main {
+    padding-top: 18px;
+  }
+  .book-shell main > div {
+    gap: 18px;
+  }
+  .book-heading button {
+    white-space: normal;
+  }
+  .book-heading > div {
+    max-width: 100%;
+  }
+  .postcard .buddies {
+    width: 170px;
+  }
+  .postcard > .scrapbook-card {
+    padding: 1.4rem;
+  }
+}

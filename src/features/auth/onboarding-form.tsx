@@ -1,4 +1,5 @@
 "use client";
+import { Buddies } from "@/components/scrapbook/buddies";
 
 import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -81,6 +82,7 @@ export function OnboardingForm() {
             <Sparkles className="size-4" />
             <span>2 bọn mình · Setup</span>
           </div>
+          <Buddies className="mx-auto w-36" />
           <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
             {t("title")}
           </h1>

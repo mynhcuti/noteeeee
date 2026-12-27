@@ -199,7 +199,7 @@ export function GiftsView({
         badge={locale === "vi" ? "Quà Tặng & Trí Tuệ Gợi Ý" : "Gift Intelligence"}
         title={
           locale === "vi"
-            ? "Wishlist Quà Tặng & Lịch Sử Trao Tặng"
+            ? "Hộp quà của tụi mình"
             : "Gift Wishlist & Gift History"
         }
         subtitle={

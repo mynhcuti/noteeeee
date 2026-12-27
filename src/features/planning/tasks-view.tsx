@@ -1,4 +1,5 @@
 "use client";
+import { celebrate } from "@/components/scrapbook/celebrate";
 
 import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -145,10 +146,12 @@ export function TasksView({
             type="button"
             onClick={() => {
               startTransition(async () => {
-                await updateTaskStatusAction(
+                const result=await updateTaskStatusAction(
                   task.id,
                   task.status === "completed" ? "pending" : "completed"
                 );
+                if (!result.ok) return void toast.error(result.error);
+                if(task.status!=="completed") celebrate("★",6);
                 router.refresh();
               });
             }}
@@ -230,7 +233,7 @@ export function TasksView({
         badge={locale === "vi" ? "Việc Cần Làm" : "Shared Tasks"}
         title={
           locale === "vi"
-            ? "Danh Sách Công Việc Chung"
+            ? "Việc hai đứa cùng làm"
             : "Couple To-Do List"
         }
         subtitle={

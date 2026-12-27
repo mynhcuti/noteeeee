@@ -1,4 +1,7 @@
 "use client";
+import { Stickers } from "@/components/scrapbook/stickers";
+import { celebrate } from "@/components/scrapbook/celebrate";
+import { useQuickCreate } from "@/components/navigation/pocket";
 
 import React, { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -103,6 +106,7 @@ export function AlbumsView({
   const [search, setSearch] = useState("");
 
   // Lightbox & Slideshow
+  const swipe = React.useRef([0,0]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [slideshowPlaying, setSlideshowPlaying] = useState(false);
 
@@ -253,12 +257,14 @@ export function AlbumsView({
   const currentLightboxPhoto =
     lightboxIndex !== null ? visiblePhotos[lightboxIndex] ?? null : null;
 
+  useQuickCreate(() => setMemoryOpen(true));
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         badge={locale === "vi" ? "Thư viện Kỷ niệm" : "Visual Memory Library"}
         title={
-          locale === "vi" ? "Album Ảnh & Kỷ niệm Đáng nhớ" : "Photo Albums & Memories"
+          locale === "vi" ? "Album của tụi mình" : "Photo Albums & Memories"
         }
         subtitle={
           locale === "vi"
@@ -449,9 +455,11 @@ export function AlbumsView({
                       className="size-7"
                       onClick={() => {
                         startTransition(async () => {
-                          await togglePhotoArchiveOrFavAction(photo.id, {
+                          const result=await togglePhotoArchiveOrFavAction(photo.id, {
                             is_favorite: !photo.is_favorite,
                           });
+                          if(!result.ok) return void toast.error(result.error);
+                          if(!photo.is_favorite) celebrate("♥",5);
                           router.refresh();
                         });
                       }}
@@ -624,6 +632,13 @@ export function AlbumsView({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={currentLightboxPhoto.url}
+              onTouchStart={e=>{swipe.current=[e.touches[0].clientX,e.touches[0].clientY]}}
+              onTouchEnd={e=>{
+                const dx=e.changedTouches[0].clientX-swipe.current[0];
+                if(Math.abs(dx)>Math.max(55,Math.abs(e.changedTouches[0].clientY-swipe.current[1]))) {
+                  setLightboxIndex((lightboxIndex+(dx<0?1:-1)+visiblePhotos.length)%visiblePhotos.length);
+                }
+              }}
               alt={currentLightboxPhoto.caption || "Photo"}
               className="max-h-[75vh] max-w-full rounded-xl object-contain"
             />
@@ -895,6 +910,7 @@ export function AlbumsView({
                 value={memStory}
                 onChange={(e) => setMemStory(e.target.value)}
               />
+              <Stickers add={symbol=>setMemStory(text=>text+symbol)} />
             </div>
             <MediaUploader
               folder="memories"

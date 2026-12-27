@@ -1,4 +1,7 @@
 "use client";
+import { Stickers } from "@/components/scrapbook/stickers";
+import { Buddies } from "@/components/scrapbook/buddies";
+import { useQuickCreate } from "@/components/navigation/pocket";
 
 import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -94,10 +97,11 @@ export function CapsulesView({
       ];
       const res = await createMemoryCapsuleAction({
         authorProfileId: authorId,
+        recipientProfileId: profiles.find(p=>p.id!==authorId)?.id ?? null,
         title,
         description,
         coverImageUrl: photos[0] || undefined,
-        unlockAtIso: new Date(`${unlockDate}T00:00:00`).toISOString(),
+        unlockAtIso: new Date(unlockDate).toISOString(),
         items,
       });
       if (!res.ok) {
@@ -133,11 +137,13 @@ export function CapsulesView({
     });
   };
 
+  useQuickCreate(() => setCreateOpen(true));
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         badge={locale === "vi" ? "Thư Gửi Tương Lai" : "Time-Locked Keepsakes"}
-        title={locale === "vi" ? "Hộp Thời Gian Kỷ Niệm" : "Memory Capsules"}
+        title={locale === "vi" ? "Thư gửi tương lai" : "Memory Capsules"}
         subtitle={
           locale === "vi"
             ? "Niêm phong những bức thư tay và kỷ vật ảnh cho một cột mốc tương lai — máy chủ sẽ giữ kín nội dung cho đến đúng ngày mở."
@@ -282,7 +288,7 @@ export function CapsulesView({
       >
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>{viewingCapsule?.title}</DialogTitle>
+            <Buddies className="w-36 mx-auto" /><DialogTitle>{viewingCapsule?.title}</DialogTitle>
             <DialogDescription>
               {viewingCapsule?.opened_at
                 ? `${locale === "vi" ? "Đã mở ngày " : "Opened on "} ${formatLocalizedDate(
@@ -352,10 +358,10 @@ export function CapsulesView({
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label>
-                  {locale === "vi" ? "Ngày được phép mở *" : "Unlock Date *"}
+                  {locale === "vi" ? "Ngày giờ mở thư *" : "Unlock date and time *"}
                 </Label>
                 <Input
-                  type="date"
+                  type="datetime-local"
                   required
                   value={unlockDate}
                   onChange={(e) => setUnlockDate(e.target.value)}
@@ -386,6 +392,7 @@ export function CapsulesView({
                 onChange={(e) => setLetterBody(e.target.value)}
                 className="lined-paper"
               />
+              <Stickers add={symbol=>setLetterBody(text=>text+symbol)} />
             </div>
 
             <MediaUploader

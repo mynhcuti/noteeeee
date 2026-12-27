@@ -211,7 +211,7 @@ export function PreferencesView({
         badge={locale === "vi" ? "Thế giới Sở thích" : "Preferences & Interests"}
         title={
           locale === "vi"
-            ? "Sở thích, Đam mê & Điều Cô ấy Yêu"
+            ? "Những điều cô ấy thích"
             : "Preferences & Interests"
         }
         subtitle={

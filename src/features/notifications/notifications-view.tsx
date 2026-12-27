@@ -189,7 +189,7 @@ export function NotificationsView({
         badge={locale === "vi" ? "Lời Nhắc Dịu Dàng" : "Notifications & Reminders"}
         title={
           locale === "vi"
-            ? "Trung Tâm Thông Báo & Nhắc Lịch"
+            ? "Hộp thư chung"
             : "Notifications, Channels & History"
         }
         subtitle={
@@ -293,7 +293,7 @@ export function NotificationsView({
                 >
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline">{n.event_type}</Badge>
+                      <Badge variant="outline">{n.event_type==="missing_you"?(locale==="vi"?"Nhớ cậu":"Miss you"):n.event_type==="letter_ready"?(locale==="vi"?"Thư tình":"Letter"):n.event_type}</Badge>
                       <span className="text-xs text-muted-foreground">
                         {formatLocalizedDate(n.created_at, locale)}
                       </span>

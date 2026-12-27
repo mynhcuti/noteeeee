@@ -186,7 +186,7 @@ export function PlacesView({
         badge={locale === "vi" ? "Bản đồ Hẹn hò" : "Location Wishlist"}
         title={
           locale === "vi"
-            ? "Những Nơi Tụi Mình Muốn Đến"
+            ? "Những nơi mình muốn đến"
             : "Places to Visit Together"
         }
         subtitle={

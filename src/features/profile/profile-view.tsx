@@ -255,7 +255,7 @@ export function ProfileView({
         badge={locale === "vi" ? "Hồ sơ của Cô ấy" : "Her Profile"}
         title={
           locale === "vi"
-            ? "Thông tin Cá nhân & Chuyện Tụi mình"
+            ? "Chuyện của hai đứa"
             : "Personal Information & Relationship Bio"
         }
         subtitle={

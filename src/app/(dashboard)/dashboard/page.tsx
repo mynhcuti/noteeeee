@@ -1,5 +1,6 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { requireWorkspaceContext } from "@/lib/workspace/server";
+import { scrapbookDate } from "@/features/dashboard/dates";
 import { DashboardView } from "@/features/dashboard/dashboard-view";
 import type {
   EventRecord,
@@ -17,13 +18,24 @@ export default async function DashboardPage() {
   const wsId = ctx.workspace.id;
 
   const now = new Date();
+  const { today, hour, past } = scrapbookDate(
+    now,
+    ctx.workspace.timezone || "Asia/Ho_Chi_Minh",
+  );
   const monthStartIso = new Date(
     now.getFullYear(),
     now.getMonth(),
-    1
+    1,
   ).toISOString();
 
   const [
+    { data: covers },
+    { data: answers },
+    { data: oldMemories },
+    { data: oldJournals },
+    { count: memoryTotal },
+    { count: journalTotal },
+    { count: careTotal },
     { data: events },
     { data: memories },
     { data: journals },
@@ -36,6 +48,45 @@ export default async function DashboardPage() {
     { count: notesThisMonth },
     { count: photosThisMonth },
   ] = await Promise.all([
+    supabase
+      .from("photos")
+      .select("id,url,caption")
+      .eq("workspace_id", wsId)
+      .eq("is_archived", false)
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("journal_entries")
+      .select("*")
+      .eq("workspace_id", wsId)
+      .eq("entry_date", today)
+      .contains("tags", ["daily-paws"])
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("memories")
+      .select("title,memory_date,cover_image_url")
+      .eq("workspace_id", wsId)
+      .in("memory_date", past)
+      .order("memory_date", { ascending: false })
+      .limit(4),
+    supabase
+      .from("journal_entries")
+      .select("title,entry_date,photo_urls")
+      .eq("workspace_id", wsId)
+      .in("entry_date", past)
+      .order("entry_date", { ascending: false })
+      .limit(4),
+    supabase
+      .from("memories")
+      .select("id", { count: "exact", head: true })
+      .eq("workspace_id", wsId),
+    supabase
+      .from("journal_entries")
+      .select("id", { count: "exact", head: true })
+      .eq("workspace_id", wsId),
+    supabase
+      .from("notes")
+      .select("id", { count: "exact", head: true })
+      .eq("workspace_id", wsId),
     supabase
       .from("events")
       .select("*")
@@ -105,6 +156,27 @@ export default async function DashboardPage() {
 
   return (
     <DashboardView
+      covers={covers ?? []}
+      day={{
+        today,
+        hour,
+        answers: answers ?? [],
+        growth: (memoryTotal ?? 0) + (journalTotal ?? 0) + (careTotal ?? 0),
+        flashbacks: [
+          ...(oldMemories ?? []).map((m) => ({
+            title: m.title,
+            date: m.memory_date,
+            url: m.cover_image_url,
+            href: "/timeline",
+          })),
+          ...(oldJournals ?? []).map((j) => ({
+            title: j.title,
+            date: j.entry_date,
+            url: j.photo_urls?.[0],
+            href: "/journal",
+          })),
+        ],
+      }}
       workspace={ctx.workspace}
       profiles={ctx.profiles}
       settings={ctx.settings}

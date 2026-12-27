@@ -1,5 +1,6 @@
 "use client";
 
+import { useAppearance } from "./appearance";
 import React, { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
@@ -14,6 +15,7 @@ export function AppProviders({
   children,
   reduceMotion = false,
 }: AppProvidersProps) {
+  const { still } = useAppearance();
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -29,7 +31,7 @@ export function AppProviders({
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LenisProvider forceReducedMotion={reduceMotion}>
+      <LenisProvider forceReducedMotion={reduceMotion || still}>
         {children}
         <Toaster
           position="bottom-right"

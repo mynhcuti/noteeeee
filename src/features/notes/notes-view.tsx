@@ -1,4 +1,6 @@
 "use client";
+import { Stickers } from "@/components/scrapbook/stickers";
+import { useQuickCreate } from "@/components/navigation/pocket";
 
 import React, { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -279,13 +281,15 @@ export function NotesView({
 
   const anyUnlocked = notes.some((n) => n.is_locked && n.is_unlocked_in_session);
 
+  useQuickCreate(() => openEditor());
+
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         badge={locale === "vi" ? "Sổ tay Ghi nhớ" : "Notes & Keepsakes"}
         title={
           locale === "vi"
-            ? "Ghi chú Cần nhớ & Mẩu giấy Nhỏ"
+            ? "Bảng giấy nhớ"
             : "Things to Remember & Scrapbook Notes"
         }
         subtitle={
@@ -742,6 +746,7 @@ export function NotesView({
               }
               className={paperStyle === "lined" ? "lined-paper" : ""}
             />
+              <Stickers add={symbol=>setContent(text=>text+symbol)} />
 
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="flex flex-col gap-1.5">

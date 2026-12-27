@@ -285,6 +285,22 @@ export async function evaluateWorkspaceReminders(
         .eq("is_active", true),
     ]);
 
+  const {data: letters} = await supabase.from("memory_capsules")
+    .select("id,unlock_at").eq("workspace_id",workspaceId)
+    .eq("is_opened",false).lte("unlock_at",new Date().toISOString());
+  for (const letter of letters ?? []) {
+    const {data: delivered} = await supabase.from("email_delivery_logs")
+      .select("id").eq("workspace_id",workspaceId).eq("status","sent")
+      .or(`idempotency_key.eq.email:letter:${letter.id},idempotency_key.like.push:letter:${letter.id}:*`).limit(1);
+    if(delivered?.length) continue;
+    const result = await dispatchWorkspaceNotification({
+      supabase, workspaceId, eventType:"letter_ready",
+      title:"Có thư cho hai đứa ♡", body:"Đến giờ mở thư trong hộp thời gian rồi!",
+      actionUrl:"/memory-capsules", idempotencyKey:"letter:"+letter.id
+    });
+    if(result.createdNew) createdCount++;
+  }
+
   for (const ev of (events ?? []) as EventRecord[]) {
     const calc = calculateDaysUntilEvent(ev.local_date, ev.recurrence_rule);
     if (!calc.isPast && intervals.has(calc.daysUntil)) {

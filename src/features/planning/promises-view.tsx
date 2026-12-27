@@ -130,7 +130,7 @@ export function PromisesView({
     <div className="flex flex-col gap-6">
       <PageHeader
         badge={locale === "vi" ? "Lời Hứa Yêu Thương" : "Gentle Commitments"}
-        title={locale === "vi" ? "Những Lời Hứa Giữa Hai Đứa" : "Promises Tracker"}
+        title={locale === "vi" ? "Ngoắc tay hứa nhé" : "Promises Tracker"}
         subtitle={
           locale === "vi"
             ? "Nơi trân trọng những điều hai bạn hứa cùng nhau với sự dịu dàng, khích lệ tích cực."

@@ -1,4 +1,5 @@
 "use client";
+import { Appearance } from "@/components/providers/appearance";
 
 import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -107,16 +108,17 @@ export function SettingsView({
         badge={locale === "vi" ? "Hệ Thống & Sao Lưu" : "System & Data Export"}
         title={
           locale === "vi"
-            ? "Cài Đặt Chung, Hồ Sơ Đôi & Xuất Dữ Liệu"
+            ? "Cài đặt sổ chung"
             : "Workspace Settings, Profiles & Data Export"
         }
         subtitle={
           locale === "vi"
-            ? "Quản lý ngôn ngữ, tiền tệ, hai hồ sơ định danh (Person A & Person B), mã khóa ghi chú và xuất dữ liệu JSON/CSV."
+            ? "Chọn giao diện, chỉnh hồ sơ, bảo vệ ghi chú và sao lưu dữ liệu."
             : "Configure language, currency, Person A & Person B profiles, passcode locks, and structured JSON/CSV exports."
         }
       />
 
+      <Appearance />
       <Tabs defaultValue="general">
         <TabsList>
           <TabsTrigger value="general">

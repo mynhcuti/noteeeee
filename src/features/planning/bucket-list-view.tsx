@@ -122,7 +122,7 @@ export function BucketListView({
     <div className="flex flex-col gap-6">
       <PageHeader
         badge={locale === "vi" ? "Ước mơ Chung" : "Shared Dreams"}
-        title={locale === "vi" ? "Couple Bucket List" : "Couple Bucket List"}
+        title={locale === "vi" ? "Mình cùng làm nhé!" : "Couple Bucket List"}
         subtitle={
           locale === "vi"
             ? "Danh sách những điều tuyệt vời hai bạn muốn cùng nhau trải nghiệm trong đời."

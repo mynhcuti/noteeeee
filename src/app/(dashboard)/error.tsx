@@ -1,5 +1,6 @@
 "use client";
 
+import { Buddies } from "@/components/scrapbook/buddies";
 import React from "react";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,7 @@ export default function DashboardError({
       <div className="flex size-12 items-center justify-center rounded-2xl bg-destructive/15 text-destructive">
         <AlertTriangle className="size-6" />
       </div>
-      <h2 className="font-serif text-xl font-semibold text-foreground">
+      <Buddies mood="sad" className="w-40" /><h2 className="font-serif text-xl font-semibold text-foreground">
         Không thể tải trang này / Unable to load this section
       </h2>
       <p className="text-sm text-muted-foreground">

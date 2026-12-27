@@ -1,41 +1,42 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fff8f5;
-  --foreground: #493b40;
+  --background: #fffaf7;
+  --foreground: #503d43;
 
   --card: #ffffff;
-  --card-foreground: #493b40;
+  --card-foreground: #503d43;
 
   --popover: #ffffff;
-  --popover-foreground: #493b40;
+  --popover-foreground: #503d43;
 
-  --primary: #c97895;
-  --primary-pink: #e8a0b5;
+  --primary: #ad365f;
+  --primary-pink: #f6a5bc;
   --primary-foreground: #ffffff;
 
-  --secondary: #f9e6ec;
-  --secondary-foreground: #493b40;
+  --secondary: #ffe6ee;
+  --secondary-foreground: #503d43;
 
-  --cream: #f4ebdd;
-  --cream-foreground: #493b40;
+  --cream: #ffe4d2;
+  --cream-foreground: #503d43;
 
-  --muted: #f9e6ec;
-  --muted-foreground: #876e77;
+  --muted: #ffe6ee;
+  --muted-foreground: #795f68;
   --muted-soft: #a38e96;
 
-  --accent: #f4ebdd;
-  --accent-foreground: #493b40;
+  --accent: #ffe4d2;
+  --accent-foreground: #503d43;
 
   --destructive: #c44958;
   --destructive-foreground: #ffffff;
 
   --border: #f0dde3;
   --input: #e7cdd6;
-  --ring: #e8a0b5;
+  --ring: #f6a5bc;
 
-  --radius: 1rem;
+  --radius: 1.15rem;
 }
 
 .dark {
@@ -48,8 +49,8 @@
   --popover: #271e22;
   --popover-foreground: #f8eef1;
 
-  --primary: #e8a0b5;
-  --primary-pink: #e8a0b5;
+  --primary: #f6a5bc;
+  --primary-pink: #f6a5bc;
   --primary-foreground: #271e22;
 
   --secondary: #34272d;
@@ -70,7 +71,7 @@
 
   --border: #3f2f36;
   --input: #48363e;
-  --ring: #e8a0b5;
+  --ring: #f6a5bc;
 }
 
 @theme inline {
@@ -98,7 +99,7 @@
   --color-ring: var(--ring);
 
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, Cambria, serif;
+  --font-serif: var(--font-baloo), Georgia, Cambria, serif;
   --font-hand: var(--font-patrick-hand), cursive;
 
   --radius-sm: calc(var(--radius) - 0.375rem);

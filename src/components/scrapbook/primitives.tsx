@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import {
+  PiggyBank, Coffee, HeartHandshake, MapPinned, NotebookPen, Flower2, Ticket, Star, UserRound, Mail, Bell, CalendarHeart, Camera,
   CheckCircle2,
   Eye,
   Heart,
@@ -20,6 +22,8 @@ import type {
 } from "@/types/database";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
+
+import { Buddies } from "@/components/scrapbook/buddies";
 
 export function WashiTape({
   variant = "pink",
@@ -149,7 +153,7 @@ export function PaperNoteCard({
   return (
     <div
       className={cn(
-        "relative rounded-2xl border p-5 shadow-xs transition-shadow hover:shadow-md",
+        "paper-sheet relative rounded-2xl border p-5 shadow-xs transition-shadow hover:shadow-md",
         PAPER_STYLES[paperStyle],
         className
       )}
@@ -191,12 +195,20 @@ export function PageHeader({
   badge?: string;
   actions?: React.ReactNode;
 }) {
+  const path=usePathname();
+  const emblem:Record<string,typeof Sparkles>={
+    "/budget":PiggyBank,"/food-lifestyle":Coffee,"/promises":HeartHandshake,"/places":MapPinned,
+    "/notes":Pin,"/journal":NotebookPen,"/care-tracker":Flower2,"/events":Ticket,
+    "/bucket-list":Star,"/profile":UserRound,"/memory-capsules":Mail,"/notifications":Bell,
+    "/calendar":CalendarHeart,"/albums":Camera,"/tasks":CheckCircle2,"/preferences":Heart
+  };
+  const Emblem=emblem[path]??Sparkles;
   return (
-    <header className="mb-6 flex flex-col gap-4 border-b border-border/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <header className="book-heading mb-6 flex flex-col gap-4 border-b border-border/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex flex-col gap-1.5">
         {badge && (
           <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-secondary px-3 py-0.5 text-xs font-medium text-foreground border border-border">
-            <Sparkles className="size-3 text-primary" />
+            <Emblem className="size-5 text-primary" />
             <span>{badge}</span>
           </div>
         )}
@@ -209,6 +221,8 @@ export function PageHeader({
           </p>
         )}
       </div>
+      {["/albums","/timeline","/gifts","/memory-capsules","/events","/calendar","/notifications"].includes(path)&&
+        <Buddies className="hidden xl:block w-32 shrink-0 self-center" mood={["/albums","/timeline"].includes(path)?"camera":path==="/gifts"?"gift":path==="/events"||path==="/calendar"?"party":"mail"}/>}
       {actions && (
         <div className="flex flex-wrap items-center gap-2">{actions}</div>
       )}
@@ -234,6 +248,7 @@ export function ScrapbookEmptyState({
         tilt="left"
         className="absolute -top-2.5 left-1/2 -translate-x-1/2"
       />
+      <Buddies mood="wait" className="w-32" />
       <div className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-primary">
         <Icon className="size-6" />
       </div>

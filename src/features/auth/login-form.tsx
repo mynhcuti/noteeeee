@@ -1,4 +1,5 @@
 "use client";
+import { Buddies } from "@/components/scrapbook/buddies";
 
 import React, { useState, useTransition } from "react";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import {
   AlertTriangle,
-  BookHeart,
+
   Globe,
   Heart,
   KeyRound,
@@ -75,7 +76,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12 relative">
+    <div className="welcome min-h-screen flex flex-col items-center justify-center px-4 py-12 relative">
       <div className="absolute top-5 right-5">
         <Button variant="secondary" size="sm" onClick={toggleLanguage}>
           <Globe />
@@ -83,7 +84,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
         </Button>
       </div>
 
-      <div className="w-full max-w-md relative">
+      <div className="postcard w-full max-w-md relative">
         <WashiTape
           variant="pink"
           tilt="left"
@@ -92,9 +93,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
 
         <div className="scrapbook-card rounded-3xl p-7 sm:p-9">
           <div className="flex flex-col items-center text-center gap-2 mb-6">
-            <div className="flex size-14 items-center justify-center rounded-2xl bg-secondary border border-border text-primary shadow-xs">
-              <BookHeart className="size-7" />
-            </div>
+            <Buddies className="w-52" />
             <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
               {tApp("name")}
             </h1>

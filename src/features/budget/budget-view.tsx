@@ -178,7 +178,7 @@ export function BudgetView({
         }
         title={
           locale === "vi"
-            ? "Ngân Sách Hẹn Hò & Chi Tiêu Thực Tế"
+            ? "Heo đất của hai đứa"
             : "Couple Budget & Expense Manager"
         }
         subtitle={

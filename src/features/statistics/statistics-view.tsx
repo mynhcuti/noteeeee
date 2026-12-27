@@ -111,7 +111,7 @@ export function StatisticsView({ counts, activityDates }: StatisticsProps) {
         badge={locale === "vi" ? "Thống Kê & Nhìn Lại" : "Analytics & Recap"}
         title={
           locale === "vi"
-            ? "Những Con Số Biết Kể Chuyện Tình Yêu"
+            ? "Chuyện mình qua những con số"
             : "Memories Statistics & Yearly Recap"
         }
         subtitle={

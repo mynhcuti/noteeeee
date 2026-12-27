@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "noteeeee",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-27",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "keep_vars": true,
+  "vars": {
+    "NEXT_PUBLIC_APP_URL": "https://www.mimicucu.qd.je",
+    "NEXT_PUBLIC_SITE_URL": "https://www.mimicucu.qd.je"
+  },
+  "minify": true,
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "noteeeee" }],
+  "images": { "binding": "IMAGES" }
+}

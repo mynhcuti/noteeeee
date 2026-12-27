@@ -230,7 +230,7 @@ export function FoodLifestyleView({
         badge={locale === "vi" ? "Ẩm thực & Lối sống" : "Food & Lifestyle"}
         title={
           locale === "vi"
-            ? "Khẩu vị, Món ngon & Nhịp sống hằng ngày"
+            ? "Thực đơn và thói quen"
             : "Food Preferences & Daily Lifestyle"
         }
         subtitle={

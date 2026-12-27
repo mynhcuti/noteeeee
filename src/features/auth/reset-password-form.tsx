@@ -1,4 +1,5 @@
 "use client";
+import { Buddies } from "@/components/scrapbook/buddies";
 
 import React, { useState, useTransition } from "react";
 import Link from "next/link";
@@ -66,6 +67,7 @@ export function ResetPasswordForm() {
             <ArrowLeft className="size-3.5" />
             <span>{t("signIn")}</span>
           </Link>
+          <Buddies className="mx-auto w-36" />
           <h1 className="font-serif text-2xl font-semibold text-foreground">
             {t("resetTitle")}
           </h1>

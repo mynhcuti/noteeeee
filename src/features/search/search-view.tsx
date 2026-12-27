@@ -94,7 +94,7 @@ export function SearchView() {
         badge={locale === "vi" ? "Tìm Kiếm Toàn Cục" : "Global Smart Search"}
         title={
           locale === "vi"
-            ? "Tra Cứu Nhanh Toàn Bộ Sổ Lưu Niệm"
+            ? "Tìm trong sổ"
             : "Search Everything Across Your Scrapbook"
         }
         subtitle={

@@ -1,4 +1,5 @@
 "use client";
+import { Buddies } from "@/components/scrapbook/buddies";
 
 import React, { useState, useTransition } from "react";
 import Link from "next/link";
@@ -12,7 +13,7 @@ import {
   MessageSquarePlus,
   Send,
   Settings2,
-  Sparkles,
+
   X,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -152,16 +153,16 @@ export function AIAssistantView({
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        badge="2 bọn mình AI · RAG"
+        badge="2 bọn mình AI"
         title={
           locale === "vi"
-            ? "Trợ Lý AI Kỷ Niệm & Sở Thích"
+            ? "Hỏi Cún và Miu"
             : "Grounded Relationship AI Assistant"
         }
         subtitle={
           locale === "vi"
-            ? "Trả lời dựa 100% trên dữ liệu thực tế hai bạn đã lưu, phân biệt rõ sự thật đã xác nhận với quan sát và yêu cầu xác nhận trước mọi thao tác thêm dữ liệu."
-            : "Grounded strictly in your saved workspace records—never inventing personal facts and always requiring confirmation before saving actions."
+            ? "Hỏi về một kỷ niệm hoặc tìm ý tưởng hẹn hò từ những điều hai đứa đã lưu."
+            : "Ask about a memory or find date ideas based on your scrapbook."
         }
         actions={
           <>
@@ -234,9 +235,7 @@ export function AIAssistantView({
           <div className="flex flex-col gap-4 overflow-y-auto max-h-[55vh] pr-1">
             {messages.length === 0 ? (
               <div className="my-auto py-8 flex flex-col items-center text-center gap-4">
-                <div className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-primary">
-                  <Sparkles className="size-6" />
-                </div>
+                <Buddies mood="morning" className="w-44"/>
                 <div>
                   <h3 className="font-serif text-xl font-semibold">
                     {locale === "vi"
@@ -271,7 +270,8 @@ export function AIAssistantView({
                     m.role === "user" ? "self-end items-end" : "self-start"
                   }`}
                 >
-                  <div
+                  {m.role==="assistant" && <Buddies mood="morning" className="w-20" />}
+                    <div
                     className={`rounded-2xl px-4 py-3 text-sm whitespace-pre-line leading-relaxed ${
                       m.role === "user"
                         ? "bg-primary text-primary-foreground"

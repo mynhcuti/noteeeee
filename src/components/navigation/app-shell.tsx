@@ -1,4 +1,6 @@
 "use client";
+import { Pocket } from "./pocket";
+import { Buddies } from "@/components/scrapbook/buddies";
 
 import React, { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
@@ -7,7 +9,7 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   BarChart3,
   Bell,
-  BookHeart,
+
   BookOpen,
   CalendarDays,
   CalendarHeart,
@@ -162,8 +164,8 @@ export function AppShell({
   const renderSidebarContent = (onNavigate?: () => void) => (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 py-5 border-b border-border/80">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-secondary border border-border text-primary shadow-xs">
-          <BookHeart className="size-5" />
+        <div className="flex w-16 shrink-0 items-center justify-center rounded-2xl bg-secondary border border-border text-primary shadow-xs">
+          <Buddies className="w-16 shrink-0" />
         </div>
         <div className="min-w-0 flex-1">
           <Link
@@ -185,7 +187,7 @@ export function AppShell({
       >
         {navGroups.map((group) => (
           <div key={group.groupKey} className="flex flex-col gap-1">
-            <div className="px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/85">
+            <div className="px-3 text-[11px] font-semibold tracking-wide text-muted-foreground/85">
               {tNav(`groups.${group.groupKey}`)}
             </div>
             {group.items.map((item) => {
@@ -244,7 +246,7 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen flex bg-background">
+    <div className="book-shell min-h-screen flex">
       {/* Persistent Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-68 lg:shrink-0 lg:flex-col border-r border-border bg-card/85 backdrop-blur-xs sticky top-0 h-screen">
         {renderSidebarContent()}
@@ -288,7 +290,7 @@ export function AppShell({
             </Button>
 
             <Link
-              href="/search"
+              href="/search" aria-label={tApp("searchPlaceholder")}
               className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-1.5 text-xs sm:text-sm text-muted-foreground hover:border-primary-pink transition-colors max-w-[200px] sm:max-w-xs"
             >
               <Search className="size-3.5 text-primary shrink-0" />
@@ -361,7 +363,8 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <Pocket menu={()=>setMobileMenuOpen(true)} />
+        <main data-page={pathname.slice(1)} className="max-lg:pb-28 mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
           {children}
         </main>
       </div>

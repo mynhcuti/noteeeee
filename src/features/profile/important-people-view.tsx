@@ -147,7 +147,7 @@ export function ImportantPeopleView({
         badge={locale === "vi" ? "Gia đình & Bạn thân" : "Important People"}
         title={
           locale === "vi"
-            ? "Những Người Quan trọng với Cô ấy"
+            ? "Người thân và bạn bè"
             : "Important People Directory"
         }
         subtitle={

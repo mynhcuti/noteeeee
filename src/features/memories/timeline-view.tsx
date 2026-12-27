@@ -159,7 +159,7 @@ export function TimelineView({
         badge={locale === "vi" ? "Hành trình Bên nhau" : "Our Story"}
         title={
           locale === "vi"
-            ? "Dòng Thời Gian Tình Yêu"
+            ? "Hành trình bên nhau"
             : "Relationship Timeline"
         }
         subtitle={

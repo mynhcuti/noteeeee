@@ -225,7 +225,7 @@ export function CalendarEventsView({
         }
         title={
           locale === "vi"
-            ? "Lịch Kỷ Niệm, Sự Kiện & Đếm Ngược"
+            ? "Lịch hẹn của hai đứa"
             : "Calendar, Events & Countdowns"
         }
         subtitle={

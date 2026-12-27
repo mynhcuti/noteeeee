@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "2 bọn mình",
-    "tagline": "Thế giới nhỏ của tụi mình, được lưu giữ thật dịu dàng.",
+    "tagline": "Chuyện hai đứa, mình cùng viết nhé!",
     "loading": "Đang mở sổ lưu niệm...",
     "save": "Lưu thay đổi",
     "saving": "Đang lưu...",
@@ -61,7 +61,7 @@
     }
   },
   "auth": {
-    "welcomeBack": "Chào mừng trở về thế giới nhỏ của hai đứa",
+    "welcomeBack": "Mừng cậu về nhà!",
     "signInSubtitle": "Đăng nhập bằng tài khoản chung để mở cuốn sổ lưu niệm.",
     "createAccountTitle": "Khởi tạo cuốn sổ lưu niệm chung",
     "createAccountSubtitle": "Tạo một tài khoản dùng chung duy nhất cho hai bạn.",
@@ -97,7 +97,7 @@
   },
   "dashboard": {
     "greeting": "Xin chào, {names}",
-    "togetherFor": "Bên nhau chặng đường",
+    "togetherFor": "Mình đã bên nhau",
     "days": "ngày",
     "years": "năm",
     "months": "tháng",

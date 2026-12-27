@@ -102,7 +102,7 @@ export function CareTrackerView({
         badge={locale === "vi" ? "Góc Chăm Sóc" : "Care & Support Journal"}
         title={
           locale === "vi"
-            ? "Góc Quan Tâm & Vỗ Về Dịu Dàng"
+            ? "Góc vỗ về"
             : "Mood & Care Tracker"
         }
         subtitle={

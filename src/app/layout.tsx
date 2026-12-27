@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import {
   Be_Vietnam_Pro,
-  Playfair_Display,
+  Baloo_2,
   Patrick_Hand,
 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
+import "./scrapbook.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-be-vietnam",
@@ -16,11 +17,11 @@ const beVietnamPro = Be_Vietnam_Pro({
   display: "swap",
 });
 
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair",
+const baloo = Baloo_2({
+  variable: "--font-baloo",
   subsets: ["latin", "vietnamese"],
   weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+
   display: "swap",
 });
 
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFF8F5",
+  themeColor: "#FFFAF7",
   width: "device-width",
   initialScale: 1,
 };
@@ -59,7 +60,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${beVietnamPro.variable} ${playfairDisplay.variable} ${patrickHand.variable}`}
+      className={`${beVietnamPro.variable} ${baloo.variable} ${patrickHand.variable}`}
     >
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary-pink/35 selection:text-foreground">
         <NextIntlClientProvider locale={locale} messages={messages}>
