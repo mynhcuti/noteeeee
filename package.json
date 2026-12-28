@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "verify:production": "node scripts/verify-production.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
