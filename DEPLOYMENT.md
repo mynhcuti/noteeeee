@@ -44,7 +44,11 @@ workspace ownership and notification preferences before writing. Keep AI and all
 delivery channels disabled. Run only one signed-in suite at a time, including
 manual runs, because it temporarily changes settings in the test workspace.
 
-The suite visits all 24 signed-in pages. It checks creation, edits, deletion
+The live check verifies sign-in, profile switching, search, notes CRUD with
+reloads and revisions, journal, tasks and logout. To keep the repeated page
+loads within Worker CPU limits, Actions then builds the same commit and starts
+Next.js on a private loopback port with a fresh application secret. This second
+pass uses the same isolated Supabase account and visits all 24 signed-in pages. It checks creation, edits, deletion
 and reloads, plus note revisions and locking, capsule visibility, photo storage,
 calendar entries, search, statistics, exports, reminders, dashboard layout,
 profiles and mobile shortcuts. For care entries, gifts, wishlist items, expenses,

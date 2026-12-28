@@ -1,5 +1,5 @@
 import { expect, test, type Page, type Locator } from "@playwright/test";
-import { site, verifySession } from "./session";
+import { site, runnerBuild, verifySession } from "./session";
 import { button, submit, openPage, rowButton, checkValue } from "./flow-utils";
 import { extras } from "./extras";
 
@@ -297,12 +297,8 @@ export async function runModules(
   ];
   const failures: string[] = [];
   for (const item of cases) {
-    if (
-      !process.env.CI &&
-      process.env.E2E_MODULES &&
-      !process.env.E2E_MODULES.split(",").includes(item.name)
-    )
-      continue;
+    // Bound traffic on the public Worker. The same commit runs all cases on the runner.
+    if (!runnerBuild && item.name !== "notes") continue;
     await verifySession(parent);
     const page = await parent.context().newPage();
     page.setDefaultTimeout(10000);

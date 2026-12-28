@@ -44,7 +44,9 @@ test("isolated production account exercises signed-in flows", async ({
       errors.push(r.status() + " " + new URL(r.url()).pathname);
     }
   });
-  await page.goto("/login");
+  page.setDefaultTimeout(15000);
+  const login = await page.goto("/login");
+  expect(login?.status(), "Login page").toBe(200);
   await expect(page).toHaveURL(site + "/login");
   await page.locator("#shared-email").fill(email);
   await page.locator("#shared-password").fill(password);

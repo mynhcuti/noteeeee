@@ -1,6 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import type { Page } from "@playwright/test";
-export const site = "https://www.mimicucu.qd.je";
+export const runnerBuild = process.env.E2E_RUNNER_BUILD === "1";
+export const site = runnerBuild
+  ? "http://127.0.0.1:3967"
+  : "https://www.mimicucu.qd.je";
 const {
   E2E_TEST_EMAIL: email,
   E2E_USER_ID: userId,
