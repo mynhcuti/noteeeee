@@ -1,0 +1,52 @@
+name: Production browser tests
+
+on:
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noteeeee-production-browser
+  cancel-in-progress: false
+
+jobs:
+  browser:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+       github.event.check_run.name == 'Workers Builds: noteeeee' &&
+       github.event.check_run.conclusion == 'success' &&
+       github.event.check_run.head_sha == github.sha))
+    runs-on: ubuntu-latest
+    environment: production-smoke
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Check signed-out pages
+        run: npx playwright test tests/e2e/workflows.spec.ts --reporter=list --retries=1
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+          PLAYWRIGHT_BASE_URL: https://www.mimicucu.qd.je
+      - name: Verify the isolated test workspace
+        run: npx playwright test tests/e2e/authenticated.spec.ts --reporter=list
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+          PLAYWRIGHT_BASE_URL: https://www.mimicucu.qd.je
+          REQUIRE_TEST_ACCOUNT: "1"
+          E2E_TEST_EMAIL: ${{ secrets.E2E_TEST_EMAIL }}
+          E2E_TEST_PASSWORD: ${{ secrets.E2E_TEST_PASSWORD }}
+          E2E_USER_ID: ${{ secrets.E2E_USER_ID }}
+          E2E_WORKSPACE_ID: ${{ secrets.E2E_WORKSPACE_ID }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}

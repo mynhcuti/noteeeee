@@ -26,6 +26,25 @@ and active deployment in Cloudflare. Open `/dashboard` in a signed-out browser
 and check that it redirects to `/login`. If a build fails, check the first
 error in its log before retrying. Use **Deployments** to roll back a bad release.
 
+## Production browser tests
+
+After the Cloudflare check succeeds on the current `main` commit, GitHub Actions
+runs [production-smoke.yml](.github/workflows/production-smoke.yml). Use **Run workflow**
+on `main` to repeat the checks. Run `npm run verify:production` after pushing to
+wait for deployment and the browser tests.
+
+The `production-smoke` GitHub environment is restricted to `main`. It stores
+the test login, expected user and workspace IDs, Supabase URL and publishable
+key. Never add a service role key or personal credentials. Browser traces and
+recordings are disabled for the signed-in test.
+
+The test account owns a separate workspace in the production Supabase project.
+The test checks the authenticated user, admin-set metadata, sole membership,
+workspace ownership and notification preferences before writing. It creates
+uniquely named notes, tasks and journal entries and removes only those records
+and their associated test history. If a job stops before cleanup, inspect the
+test workspace for the affected run's exact titles. Never truncate shared tables.
+
 ## Alternative hosting setup
 
 This guide walks through deploying **Girlfriend Guide** from scratch to production using **Supabase** and **Vercel** (or any Node.js/Next.js host), including realistic free-tier limits and cost disclosures.
