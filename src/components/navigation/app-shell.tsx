@@ -168,7 +168,7 @@ export function AppShell({
           <Buddies className="w-16 shrink-0" />
         </div>
         <div className="min-w-0 flex-1">
-          <Link
+          <Link prefetch={false}
             href="/dashboard"
             onClick={onNavigate}
             className="block truncate font-serif text-lg font-semibold text-foreground"
@@ -195,7 +195,7 @@ export function AppShell({
               const isActive =
                 pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
-                <Link
+                <Link prefetch={false}
                   key={item.key}
                   href={item.href}
                   onClick={onNavigate}
@@ -289,7 +289,7 @@ export function AppShell({
               <Menu />
             </Button>
 
-            <Link
+            <Link prefetch={false}
               href="/search" aria-label={tApp("searchPlaceholder")}
               className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-1.5 text-xs sm:text-sm text-muted-foreground hover:border-primary-pink transition-colors max-w-[200px] sm:max-w-xs"
             >
@@ -349,7 +349,7 @@ export function AppShell({
             </Button>
 
             <Button variant="outline" size="icon" asChild>
-              <Link href="/notifications" aria-label="Notifications" className="relative">
+              <Link prefetch={false} href="/notifications" aria-label="Notifications" className="relative">
                 <Bell />
                 {context.unreadNotificationsCount > 0 && (
                   <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">

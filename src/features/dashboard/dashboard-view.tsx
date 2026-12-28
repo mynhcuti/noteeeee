@@ -323,7 +323,7 @@ export function DashboardView({
               </span>
             </div>
           ) : (
-            <Link href="/settings" className="block underline">
+            <Link prefetch={false} href="/settings" className="block underline">
               {t("setStartDateHint")}
             </Link>
           )}
@@ -384,7 +384,7 @@ export function DashboardView({
                   <Heart className="size-4 fill-current" />
                   {t("loveCountdown")}
                 </span>
-                <Link
+                <Link prefetch={false}
                   href="/calendar"
                   className="text-xs text-primary hover:underline"
                 >
@@ -434,7 +434,7 @@ export function DashboardView({
                   {t("upcomingDates")} & {t("upcomingEvents")}
                 </h2>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/events">
+                  <Link prefetch={false} href="/events">
                     <span>{locale === "vi" ? "Tất cả" : "View all"}</span>
                     <ArrowRight />
                   </Link>
@@ -495,7 +495,7 @@ export function DashboardView({
               </div>
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <Button size="sm" asChild>
-                  <Link href="/ai-assistant">
+                  <Link prefetch={false} href="/ai-assistant">
                     <Sparkles />
                     <span>
                       {locale === "vi"
@@ -505,7 +505,7 @@ export function DashboardView({
                   </Link>
                 </Button>
                 <Button size="sm" variant="outline" asChild>
-                  <Link href="/preferences">
+                  <Link prefetch={false} href="/preferences">
                     <span>
                       {locale === "vi" ? "Xem Sở thích" : "Browse Preferences"}
                     </span>
@@ -567,7 +567,7 @@ export function DashboardView({
                 {t("recentMemories")}
               </h2>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/albums">
+                <Link prefetch={false} href="/albums">
                   <span>{locale === "vi" ? "Mở Album" : "Open Albums"}</span>
                   <ArrowRight />
                 </Link>
@@ -611,7 +611,7 @@ export function DashboardView({
                   {t("recentJournal")}
                 </h2>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/journal">
+                  <Link prefetch={false} href="/journal">
                     <span>
                       {locale === "vi" ? "Xem nhật ký" : "Open Journal"}
                     </span>
@@ -711,7 +711,7 @@ export function DashboardView({
                   {t("pendingTasks")}
                 </h2>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/tasks">
+                  <Link prefetch={false} href="/tasks">
                     <span>{locale === "vi" ? "Mở việc cần làm" : "Tasks"}</span>
                     <ArrowRight />
                   </Link>
@@ -745,7 +745,7 @@ export function DashboardView({
                   {t("activePromises")}
                 </h2>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/promises">
+                  <Link prefetch={false} href="/promises">
                     <span>{locale === "vi" ? "Lời hứa" : "Promises"}</span>
                     <ArrowRight />
                   </Link>
@@ -787,7 +787,7 @@ export function DashboardView({
                   {t("wishlistHighlights")}
                 </h2>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/gifts">
+                  <Link prefetch={false} href="/gifts">
                     <span>{locale === "vi" ? "Quà tặng" : "Gifts"}</span>
                     <ArrowRight />
                   </Link>
@@ -829,7 +829,7 @@ export function DashboardView({
                   {t("savedPlaces")}
                 </h2>
                 <Button variant="ghost" size="sm" asChild>
-                  <Link href="/places">
+                  <Link prefetch={false} href="/places">
                     <span>{locale === "vi" ? "Địa điểm" : "Places"}</span>
                     <ArrowRight />
                   </Link>

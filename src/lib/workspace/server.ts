@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -11,7 +12,10 @@ import type {
 
 export const ACTIVE_PROFILE_COOKIE = "gg_active_profile";
 
-export async function getOptionalWorkspaceContext(): Promise<{
+// The layout and page share the same lookup only during this render.
+export const getOptionalWorkspaceContext = cache(loadWorkspaceContext);
+
+async function loadWorkspaceContext(): Promise<{
   configured: boolean;
   authenticated: boolean;
   needsOnboarding: boolean;

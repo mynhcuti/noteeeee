@@ -40,10 +40,22 @@ recordings are disabled for the signed-in test.
 
 The test account owns a separate workspace in the production Supabase project.
 The test checks the authenticated user, admin-set metadata, sole membership,
-workspace ownership and notification preferences before writing. It creates
-uniquely named notes, tasks and journal entries and removes only those records
-and their associated test history. If a job stops before cleanup, inspect the
-test workspace for the affected run's exact titles. Never truncate shared tables.
+workspace ownership and notification preferences before writing. Keep AI and all
+delivery channels disabled. Run only one signed-in suite at a time, including
+manual runs, because it temporarily changes settings in the test workspace.
+
+The suite visits all 24 signed-in pages. It checks creation, edits, deletion
+and reloads, plus note revisions and locking, capsule visibility, photo storage,
+calendar entries, search, statistics, exports, reminders, dashboard layout,
+profiles and mobile shortcuts. For care entries, gifts, wishlist items, expenses,
+albums and memories, the UI has no edit control. The suite updates its own row
+with the signed-in client's permissions and verifies the result in the browser.
+It also uses this client to delete entries without a delete control and seed a
+notification without sending it. Sealed letters stay sealed until their due date.
+
+Each run uses a unique Smoke UUID, removes its test data and restores settings
+in cleanup blocks. If a job stops before cleanup, inspect the isolated workspace
+for that run's exact records and files. Never truncate shared tables.
 
 ## Alternative hosting setup
 

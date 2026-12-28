@@ -52,14 +52,14 @@ export function Pocket({ menu }: { menu: () => void }) {
         className="pocket fixed bottom-0 inset-x-0 z-40 grid grid-cols-5 bg-card lg:hidden"
         aria-label={vi ? "Lối tắt" : "Shortcuts"}
       >
-        <Link
+        <Link prefetch={false}
           aria-current={path === "/dashboard" ? "page" : undefined}
           href="/dashboard"
         >
           <House />
           {vi ? "Nhà mình" : "Home"}
         </Link>
-        <Link
+        <Link prefetch={false}
           aria-current={path === "/albums" ? "page" : undefined}
           href="/albums"
         >
@@ -69,7 +69,7 @@ export function Pocket({ menu }: { menu: () => void }) {
         <button aria-label={add} onClick={() => setShow(true)}>
           <Plus />
         </button>
-        <Link
+        <Link prefetch={false}
           aria-current={path === "/calendar" ? "page" : undefined}
           href="/calendar"
         >
@@ -85,7 +85,7 @@ export function Pocket({ menu }: { menu: () => void }) {
         <DialogContent>
           <DialogTitle>{add}</DialogTitle>
           {items.map(([url, Icon, label]) => (
-            <Link
+            <Link prefetch={false}
               key={url}
               href={url + "#new"}
               className="flex gap-3 rounded-2xl bg-secondary p-4"

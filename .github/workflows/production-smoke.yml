@@ -23,7 +23,7 @@ jobs:
        github.event.check_run.head_sha == github.sha))
     runs-on: ubuntu-latest
     environment: production-smoke
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:

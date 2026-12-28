@@ -179,7 +179,7 @@ export function Daily({
             {sent ? (vi ? "Đã gửi" : "Sent") : vi ? "Nhớ cậu" : "Miss you"}
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/memory-capsules#new">
+            <Link prefetch={false} href="/memory-capsules#new">
               <Mail />
               {vi ? "Viết thư" : "Write a letter"}
             </Link>
@@ -191,7 +191,7 @@ export function Daily({
           </h3>
         )}
         {day.flashbacks.map((m, i) => (
-          <Link
+          <Link prefetch={false}
             key={i}
             href={m.href}
             className="flex gap-2 items-center text-sm text-left"

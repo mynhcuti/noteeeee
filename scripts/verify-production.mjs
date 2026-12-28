@@ -79,7 +79,7 @@ execFileSync(
 checkMain();
 async function waitForBrowserTests() {
   const url = `https://api.github.com/repos/${repo}/actions/workflows/production-smoke.yml/runs?head_sha=${sha}`;
-  const deadline = Date.now() + 13 * 60_000;
+  const deadline = Date.now() + 21 * 60_000;
   while (Date.now() < deadline) {
     const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
     if (response.ok) {
@@ -100,7 +100,7 @@ async function waitForBrowserTests() {
     } else if (response.status < 500) {
       throw new Error(`GitHub Actions unavailable (HTTP ${response.status})`);
     }
-    await sleep(20_000);
+    await sleep(35_000);
   }
   throw new Error(
     "Signed-in tests not confirmed. Inspect the production-smoke workflow.",
