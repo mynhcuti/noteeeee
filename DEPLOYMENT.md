@@ -1,4 +1,32 @@
-# Girlfriend Guide — Production Deployment Guide
+# 2 bọn mình — Production deployment
+
+## Cloudflare Workers Builds
+
+Every push to [`mynhcuti/noteeeee` on `main`](https://github.com/mynhcuti/noteeeee/tree/main)
+triggers the production build for Worker `noteeeee`. Cloudflare Pages forwards
+[www.mimicucu.qd.je](https://www.mimicucu.qd.je) to that Worker.
+
+In **Workers & Pages → noteeeee → Settings → Builds**, use the following production settings.
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Root directory | `/` |
+| Include paths | `*` |
+| Build command | `npm run build:cloudflare` |
+| Deploy command | `npx wrangler deploy --keep-vars` |
+
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in the build
+environment to match the Worker's public Supabase settings. Keep private keys
+in Worker secrets. The build script creates the OpenNext bundle and removes
+local dotenv values from its generated environment module.
+
+To verify a release, match the GitHub commit with the latest successful build
+and active deployment in Cloudflare. Open `/dashboard` in a signed-out browser
+and check that it redirects to `/login`. If a build fails, check the first
+error in its log before retrying. Use **Deployments** to roll back a bad release.
+
+## Alternative hosting setup
 
 This guide walks through deploying **Girlfriend Guide** from scratch to production using **Supabase** and **Vercel** (or any Node.js/Next.js host), including realistic free-tier limits and cost disclosures.
 
